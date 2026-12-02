@@ -16,9 +16,9 @@
     <string src="App" id="db_category_single_app" />
     <string src="Unknown" id="db_category_unk" />
     
-    <string src="SSL Error Occurred&#xA;&#xA;Please ensure iTLS-Enso is installed." id="msg_error_ssl"/>
+    <string src="TLS connection failed.&#xA;&#xA;Check your clock and network, and install tls_fixer with System HTTP and certificates (Full), then reboot." id="msg_error_ssl"/>
     <string src="A connection error occurred." id="msg_error_net"/>
-    <string src="iTLS-Enso is not running.&#xA;Ensure that iTLS-Enso is installed properly before running this application." id="msg_no_itls"/>
+    <string src="HB Store requires tls_fixer.&#xA;Install tls_fixer using Full (System HTTP and certificates), then reboot. Do not combine it with iTLS-Enso or vitals." id="msg_no_itls"/>
     <string src="A network error occurred.&#xA;Ensure your device is connected to the internet and try again." id="msg_net_fix" />
     
     <string src="Error loading entry." id="msg_entry_error" />

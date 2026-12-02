@@ -136,11 +136,11 @@ Settings::Settings()
     paf::wstring *verinfo = new paf::wstring();
 
 #ifdef _DEBUG
-	*verinfo = L"DEBUG ";
+*verinfo = L"HB Store (Homebrew Store)\nDEBUG ";
 #else
-	*verinfo = L"RELEASE ";
+*verinfo = L"HB Store (Homebrew Store)\nRELEASE ";
 #endif
-	*verinfo += WIDE(__DATE__);
+*verinfo += WIDE(__DATE__);
 	*verinfo += L"\nVersion " VERSION "\nBGDL Version " BGDL_VERSION;
 	s_verinfo = (wchar_t *)verinfo->c_str();
 

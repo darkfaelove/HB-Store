@@ -91,11 +91,9 @@ int VHBD::GetSCECompatibleURL(std::vector<paf::string> &list, paf::string &out)
 {
     for(auto &url : list)
     {
-        paf::string httpURL;
-        Utils::HttpsToHttp(url.c_str(), httpURL);
-        print("[VHBD::GetSCECompatibleURL] Trying URL: %s ...", httpURL.c_str());
+        print("[VHBD::GetSCECompatibleURL] Trying URL: %s ...", url.c_str());
 
-        if(Utils::IsValidURLSCE(httpURL.c_str()))
+        if(Utils::IsValidURLSCE(url.c_str()))
         {
             print("OK\n");
             out = url;

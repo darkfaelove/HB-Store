@@ -16,9 +16,9 @@
     <string src="앱" id="db_category_single_app" />
     <string src="미분류" id="db_category_unk" />
     
-    <string src="SSL 오류가 발생했습니다.&#xA;&#xA;iTLS-Enso가 설치되어 있는지 확인하십시오." id="msg_error_ssl"/>
+    <string src="TLS 오류가 발생했습니다.&#xA;tls_fixer를 Full로 설치한 후 Vita를 재시작하십시오." id="msg_error_ssl"/>
     <string src="연결 오류가 발생했습니다." id="msg_error_net"/>
-    <string src="iTLS-Enso가 실행되고 있지 않습니다.&#xA;이 어플리케이션을 실행하기 전에 iTLS-Enso가 올바르게 설치되어 있는지 확인하십시오." id="msg_no_itls"/>
+    <string src="tls_fixer가 실행되고 있지 않습니다.&#xA;tls_fixer를 Full로 설치한 후 Vita를 재시작하십시오." id="msg_no_itls"/>
     <string src="네트워크 오류가 발생했습니다.&#xA;기기가 네트워크에 연결되어 있는지 확인하고 다시 시도하십시오." id="msg_net_fix" />
     
     <string src="목록 로딩 중 오류가 발생하였습니다." id="msg_entry_error" />

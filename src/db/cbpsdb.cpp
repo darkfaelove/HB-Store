@@ -165,6 +165,8 @@ redownload:
     diagText->SetString(g_appPlugin->GetString(msg_wait)); // Update dialog
     
     ret = Utils::DownloadFile(CBPSDB_INDEX_URL, CBPSDB_SAVE_PATH); // Download new index
+    if(ret != SCE_OK)
+        return ret; // Never mark a failed download as the latest cached index.
 
     // Reopen file for writing and save our new download date
 
@@ -206,11 +208,9 @@ int CBPSDB::GetSCECompatibleURL(std::vector<paf::string> &list, paf::string &out
 {
     for(auto &url : list)
     {
-        paf::string httpURL;
-        Utils::HttpsToHttp(url.c_str(), httpURL);
         print("[CBPSDB::GetSCECompatibleURL] Trying URL: %s...", url.c_str());
 
-        if(Utils::IsValidURLSCE(httpURL.c_str()))
+        if(Utils::IsValidURLSCE(url.c_str()))
         {
             print("OK\n");
             out = url;

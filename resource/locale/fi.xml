@@ -16,9 +16,9 @@
     <string src="Sovellus" id="db_category_single_app" />
     <string src="Tuntematotn" id="db_category_unk" />
 
-    <string src="SSL Virhe &#xA;&#xA;Muista tarkistaa että iTLS-Enso on asenettu." id="msg_error_ssl"/>
+    <string src="TLS-virhe.&#xA;Asenna tls_fixer valinnalla Full ja käynnistä Vita uudelleen." id="msg_error_ssl"/>
     <string src="Yhteysvirhe (aikakatkaisu) on tapahtunut." id="msg_error_net"/>
-    <string src="iTLS-Enso ei ole päällä .&#xA;Varmista että iTLS-Enso on asenettu kunnolla ennen kuin käytät tätä sovellusta." id="msg_no_itls"/>
+    <string src="tls_fixer ei ole käynnissä.&#xA;Asenna tls_fixer valinnalla Full ja käynnistä Vita uudelleen." id="msg_no_itls"/>
     <string src="Yhteysvirhe tapahtui. &#xA;Varmista että olet yhdistanyt internettiin ja yritä uudelleen" id="msg_net_fix" />
 
     <string src="Virhe latauksessa." id="msg_entry_error" />

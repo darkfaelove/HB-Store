@@ -137,10 +137,10 @@ int VitaDB::DownloadIndex(bool forceRefresh)
         return -1;
     }
     
-    curl_easy_setopt(handle, CURLOPT_SSL_VERIFYHOST, 1L);
+    curl_easy_setopt(handle, CURLOPT_SSL_VERIFYHOST, 2L);
     curl_easy_setopt(handle, CURLOPT_HTTPGET, 1L);
     curl_easy_setopt(handle, CURLOPT_FOLLOWLOCATION, 1L);
-    curl_easy_setopt(handle, CURLOPT_SSL_VERIFYPEER, 0L);
+    curl_easy_setopt(handle, CURLOPT_SSL_VERIFYPEER, 1L);
     curl_easy_setopt(handle, CURLOPT_USERAGENT, 
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36");
     curl_easy_setopt(handle, CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_2);
@@ -173,9 +173,9 @@ int VitaDB::GetSCECompatibleURL(std::vector<paf::string> &urlList, paf::string &
         auto file = CurlFile::Open(url.c_str(), SCE_O_RDONLY, 0, &ret);
 
         print("[VitaDB::GetSCECompatibleURL] CurlFileOpen(%s) -> 0x%X\n", url.c_str(), ret);
-        print("FileSize: %llu\n", file.get()->GetFileSize());
-        if(ret != SCE_PAF_OK)
+        if(ret != SCE_PAF_OK || file.get() == nullptr)
             continue; // Try next URL
+        print("FileSize: %llu\n", file.get()->GetFileSize());
 
         // Get URL
         char *redirectURL = nullptr;
@@ -186,16 +186,14 @@ int VitaDB::GetSCECompatibleURL(std::vector<paf::string> &urlList, paf::string &
         if(ret != CURLE_OK || redirectURL == nullptr)
             continue;
 
-        paf::string httpURL;
-        Utils::HttpsToHttp(redirectURL, httpURL); // Convert our URL from https to http
-
-        print("[VitaDB::GetSCECompatibleURL] Utils::HttpsToHttp -> %s\n", httpURL.c_str());
+        // Copy before the curl handle is released. Never downgrade HTTPS.
+        paf::string downloadURL = redirectURL;
 
         // Finally, check if it can be used with plain SCE download methods
-        if(Utils::IsValidURLSCE(httpURL.c_str()))
+        if(Utils::IsValidURLSCE(downloadURL.c_str()))
         {
             // Great! We can use this to download
-            out = httpURL;
+            out = downloadURL;
             return SCE_PAF_OK;
         }
     }
@@ -227,8 +225,6 @@ int VitaDB::Parse()
         return -1;
     }
 
-    pList->Clear();
-
     int ret = 0;
     
     char *jstring = buff;
@@ -242,6 +238,12 @@ int VitaDB::Parse()
     }   
     
     size_t elemCount = jdoc.size();
+    if(!jdoc.is<JsonArray>() || elemCount == 0)
+    {
+        print("[VitaDB::Parse] Empty or invalid catalog; preserving the current list\n");
+        return -1;
+    }
+    pList->Clear();
     for(size_t i = 0; i < elemCount; i++)
     {
         Source::Entry entry(this);

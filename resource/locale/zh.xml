@@ -16,9 +16,9 @@
     <string src="应用程序" id="db_category_single_app" />
     <string src="未知分类" id="db_category_unk" />
     
-    <string src="SSL 请求报错,请确认 iTLS-Enso 是否安装." id="msg_error_ssl"/>
+    <string src="TLS 连接失败。&#xA;请以 Full 模式安装 tls_fixer，然后重启 Vita。" id="msg_error_ssl"/>
     <string src="网络连接错误." id="msg_error_net"/>
-    <string src="iTLS-Enso 未运行.&#xA;请安装 iTLS-Enso 插件后在运行本程序." id="msg_no_itls"/>
+    <string src="tls_fixer 未运行。&#xA;请以 Full 模式安装 tls_fixer，然后重启 Vita。" id="msg_no_itls"/>
     <string src="网络连接错误.&#xA;请确认PSV是否已连接到互联网后再重试." id="msg_net_fix" />
     
     <string src="加载条目时出错." id="msg_entry_error" />

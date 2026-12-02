@@ -16,9 +16,9 @@
     <string src="アプリ" id="db_category_single_app" />
     <string src="不明" id="db_category_unk" />
     
-    <string src="SSLエラーが発生しました&#xA;&#xA;iTLS-Ensoがインストールされていることを確認してください。" id="msg_error_ssl"/>
+    <string src="TLSエラーが発生しました。&#xA;tls_fixerをFullでインストールして、Vitaを再起動してください。" id="msg_error_ssl"/>
     <string src="接続エラーが発生しました。" id="msg_error_net"/>
-    <string src="iTLS-Ensoが実行されていません。&#xA;このアプリケーションを実行する前にiTLS-Ensoが適切にインストールされているか確認してください。" id="msg_no_itls"/>
+    <string src="tls_fixerが実行されていません。&#xA;tls_fixerをFullでインストールして、Vitaを再起動してください。" id="msg_no_itls"/>
     <string src="ネットワークエラーが発生しました。&#xA;デバイスがネットワークに接続されていることを確認して、もう一度試してください。" id="msg_net_fix" />
     
     <string src="エントリーのロードでエラーが発生しました。" id="msg_entry_error" />

@@ -32,17 +32,6 @@
 using namespace paf;
 using namespace paf::common;
 
-void Utils::HttpsToHttp(const char *src, paf::string& outURL)
-{ 
-    if(sce_paf_strncmp(src, "https", 5) != 0)
-    {
-        outURL = src;
-        return;
-    }
-    
-    outURL = common::FormatString("http%s", &src[5]);
-}
-
 bool Utils::IsValidURLSCE(const char *url)
 {
     print("[Utils::IsValidURLSCE] START\n");
@@ -118,10 +107,10 @@ int Utils::DownloadFile(const char *url, const char *dest)
         return -1;
     }
     
-    curl_easy_setopt(handle, CURLOPT_SSL_VERIFYHOST, 1L);
+    curl_easy_setopt(handle, CURLOPT_SSL_VERIFYHOST, 2L);
     curl_easy_setopt(handle, CURLOPT_HTTPGET, 1L);
     curl_easy_setopt(handle, CURLOPT_FOLLOWLOCATION, 1L);
-    curl_easy_setopt(handle, CURLOPT_SSL_VERIFYPEER, 0L);
+    curl_easy_setopt(handle, CURLOPT_SSL_VERIFYPEER, 1L);
     curl_easy_setopt(handle, CURLOPT_USERAGENT, "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36");
     curl_easy_setopt(handle, CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_2);
     curl_easy_setopt(handle, CURLOPT_USE_SSL, CURLUSESSL_ALL);
@@ -180,7 +169,7 @@ void Utils::StartBGDL()
         print("Done!\n");
     }
 #endif
-    res = taiLoadStartModuleForPid(sceShellID, "ux0:app/BHBB00001/module/bhbb_dl.suprx", 0, NULL, 0);
+    res = taiLoadStartModuleForPid(sceShellID, "ux0:app/HBST00001/module/bhbb_dl.suprx", 0, NULL, 0);
     if(res < 0)
     {
         print("Unable to start BGDL! (Already Running?) 0x%X\n", res);
