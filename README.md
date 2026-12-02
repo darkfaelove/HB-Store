@@ -5,69 +5,95 @@
 
 HB Store is a PlayStation Vita homebrew store forked from
 [BetterHomebrewBrowser](https://github.com/Ibrahim778/BetterHomebrewBrowser).
-It retains VitaDB and CBPS DB, along with the upstream background-download
-integration. Original copyright notices, contributor credits and the GPL-3.0
-license are preserved.
+The default build is now a **VitaSDK-native experimental alpha** with a
+simpler vita2d browser and a private, opt-in SceShell download helper. VitaDB
+and CBPS DB remain. Original copyright notices, contributor credits and the
+GPL-3.0 license are preserved.
 
-## TLS setup
+**This is not a device-tested release.** It builds a VPK, but launching it and
+injecting the helper have not been verified on a physical Vita. Downloaded
+VPKs are saved for **manual installation in VitaShell**; automatic installation,
+native download notifications, screenshots, search, custom sources and the
+original translated PAF UI are not part of this first native alpha.
 
-HB Store requires [tls_fixer](https://github.com/devnoname120/vita_tls_fixer)
-on all firmware versions. Install its current release with VitaShell, open its
-installer, select **Full** (System HTTP provider and certificates are needed),
-and let the installer reboot the Vita. Browser-only or certificates-only
-installation is not sufficient. HB Store does not install plugins, alter
-taiHEN configuration, or reboot your device itself.
+## TLS and tls_fixer
 
-Do not install iTLS-Enso or vitals alongside tls_fixer: upstream documents
-them as incompatible and handles their removal during installation. Follow
-the tls_fixer installation instructions rather than stacking TLS plugins.
+Both native binaries statically link curl with Mbed TLS. They read the system
+PEM certificate bundle at `vs0:data/external/cert/CA_LIST.cer` with peer and
+hostname verification enabled. Only HTTPS is allowed, including redirects.
 
-The startup check detects `tls_fixer_kernel`; this is only a prerequisite.
-It cannot distinguish Full installation from a browser-only coordinator,
-prove provider activation, or guarantee a successful TLS handshake.
+[tls_fixer](https://github.com/devnoname120/vita_tls_fixer) **Full** can refresh
+that CA bundle. The native port does **not** require or detect its kernel
+plugin, use its Sony HTTP replacement, or copy its module hooks. This replaces
+the legacy implementation's hard requirement for `tls_fixer_kernel`.
+If installing tls_fixer, follow its own compatibility instructions; do not
+stack it with iTLS-Enso or vitals. HB Store does not write `vs0:`, change taiHEN
+boot configuration, or install tls_fixer itself.
 
 ## Sources and transport
 
 - **VitaDB:** `https://www.rinnegatamante.eu/vitadb/list_hbs_json.php`
 - **CBPS DB:** `https://raw.githubusercontent.com/KuromeSan/cbps-db/master/cbpsdb.csv`
-- Both remain selectable in the source settings. Existing additional sources
-  are retained.
-- Download URL selection no longer rewrites HTTPS to HTTP. Sources that
-  supply HTTP themselves are not automatically upgraded.
-- Explicit curl downloads now request peer and hostname verification.
-  The bundled upstream libcurl and PafFileExt are retained; tls_fixer is not
-  a drop-in TLS library for every curl backend.
-- **Background-download limitation:** downloads execute through SceDownload in
-  SceShell. The inspected tls_fixer release excludes SceShell from its modern
-  System HTTP provider. Successful URL validation in HB Store therefore does
-  not guarantee a background download will succeed. Modern-TLS-only hosts may
-  fail; this fork does not silently retry over HTTP.
+- Use **L/R** to switch sources and **TRIANGLE** to refresh. HTTP-only packages
+  are omitted rather than downgraded or silently upgraded.
+- A failed or empty catalog does not replace the list or cache. Host-side
+  probes returned 657 CBPS CSV rows, but VitaDB returned `[]` from the official
+  endpoint, also used by VitaDB Downloader. No alternate domain was guessed.
+- **SQUARE** explains and offers to enable the experimental SceShell helper.
+  It has its own static TLS client, heap and worker thread, and does not hook
+  shared HTTP/SSL/PAF code. It is **not** the Sony SceDownload service.
+- **X** opens details and then a download confirmation. **SELECT** shows jobs
+  and cancellation. **START** exits the browser.
+- Saved files go to `ux0:data/HBStore/downloads`. Install `.vpk` files with
+  VitaShell; extract `.data` archives manually, following the app author's
+  instructions. No untrusted archive is automatically extracted or promoted.
+- The helper is session-only: reboot removes it; re-enable it to retry jobs
+  interrupted while running. See [the alpha notes](docs/vitasdk-alpha.md).
 
 ## Build and validation
 
-This project requires the Sony PSP2 SNC SDK and VitaDevelopmentSuite, including
-the Sony resource compiler. A standard VitaSDK-only environment is not enough.
-Use the existing CMake toolchain with `SCE_PSP2_SDK_DIR` and `SCE_ROOT_DIR`
-configured; the package target is now `HBStore.vpk`.
+Requires CMake 3.20+, GNU Make and a hard-float VitaSDK installation with
+`curl-mbedtls`, `taihen`, and `libvita2d` and their dependencies. Jansson 2.15.1
+is fetched with a pinned SHA-256 and built non-PIC (the prebuilt PIC variant
+cannot be converted by `vita-elf-create`).
 
-HB Store uses the separate title ID `HBST00001` and loads its background helper
-from that application's installation directory. It can be installed alongside
-the original title. Existing icon-cache paths are deliberately retained;
-internal `bhbb_*` module/resource names are compatibility identifiers, not
-user-facing branding. Original embedded artwork is retained in this change.
+```sh
+export VITASDK=/absolute/path/to/vitasdk
+export PATH="$VITASDK/bin:$PATH"
+bash tools/build-vitasdk.sh
+```
 
-Run the SDK-independent source-contract checks with:
+Output: `build-vitasdk/native/HBStore-0.2.0-alpha.vpk`, title ID `HBST00001`.
+It can coexist with BetterHomebrewBrowser. Original embedded artwork is
+retained. The VPK packages both SELF binaries and dependency license notices.
+See [toolchain versions, architecture and device checklist](docs/vitasdk-alpha.md).
+
+Host tests require Python 3, G++, pkg-config, Jansson/libcurl development
+packages and OpenSSL:
 
 ```sh
 python3 -m unittest discover -s tests -v
 ```
 
-These checks do not compile or execute the Vita application. Before a release,
-build with the required SDK and follow [the device checklist](docs/device-testing.md).
+The behavioral tests compile the native parser, queue and transport with
+AddressSanitizer/UndefinedBehaviorSanitizer, and exercise trusted/untrusted
+HTTPS, hostname mismatch, redirect downgrade refusal, cancellation, HTTP
+errors, size bounds and completed files. Host transport tests use the host's
+libcurl TLS backend, **not Vita Mbed TLS**. The legacy source-contract tests
+are also retained; neither set substitutes for hardware tests.
+
+The original Sony-SDK implementation remains in `src/`, `common/`, and
+`bhbb_dl/` for reference, selected only with `-DHBSTORE_LEGACY=ON` in a separate
+build directory. It still requires Sony PSP2 SNC/VitaDevelopmentSuite; it is
+not linked into the default native VPK.
 
   
 
-# Features  
+# Original upstream features (legacy UI, not this alpha)
+
+The screenshots and translation instructions below describe the original
+Sony-SDK app. They are preserved as upstream history, **not** feature claims
+for the new VitaSDK-native alpha.
 
 #### It can download from various sources, meaning a larger content library to chose from
 <div>

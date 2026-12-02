@@ -1,4 +1,6 @@
 /.fleet
+build-*/
+dist/
 /.vscode
 /.vs
 /cmake-build-debug-vdsuite

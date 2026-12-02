@@ -1,5 +1,9 @@
 # HB Store device release checklist
 
+**Legacy Sony-SDK implementation only.** The default VitaSDK alpha has its
+own [architecture and device checklist](vitasdk-alpha.md). It does not use
+the tls_fixer runtime requirement or SceDownload path described below.
+
 Source-contract checks are not a Vita build or a hardware test.
 No device results have been recorded for this fork yet.
 
