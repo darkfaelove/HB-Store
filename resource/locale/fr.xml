@@ -17,9 +17,9 @@
     <string src="Application" id="db_category_single_app" />
     <string src="Inconnu" id="db_category_unk" />
     
-    <string src="Une erreur SSL est survenue.&#xA;&#xA;Vérifiez que iTLS-Enso est bien installé." id="msg_error_ssl"/>
+    <string src="Erreur TLS.&#xA;Installez tls_fixer avec Full (System HTTP et certificats), puis redémarrez la Vita." id="msg_error_ssl"/>
     <string src="Une erreur de connexion est survenue." id="msg_error_net"/>
-    <string src="iTLS-Enso n'est pas en cours de fonctionnement&#xA;Vérifiez que iTLS-Enso est installé correctement avant de lancer cette application." id="msg_no_itls"/>
+    <string src="tls_fixer ne fonctionne pas.&#xA;Installez tls_fixer avec Full, puis redémarrez la Vita." id="msg_no_itls"/>
     <string src="Une erreur réseau est survenue.&#xA;Vérifiez que votre appareil est bien connecté à Internet et réessayez." id="msg_net_fix" />
     
     <string src="Une erreur est survenue lors du chargement de l'entrée." id="msg_entry_error" />

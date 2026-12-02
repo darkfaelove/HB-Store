@@ -16,9 +16,9 @@
     <string src="Aplikacja" id="db_category_single_app" />
     <string src="Nieznany" id="db_category_unk" />
     
-    <string src="Wystąpił błąd SSL &#xA;&#xA;Upewnij się, że jest zainstalowany iTLS-Enso." id="msg_error_ssl"/>
+    <string src="Wystąpił błąd TLS.&#xA;Zainstaluj tls_fixer z opcją Full i uruchom Vitę ponownie." id="msg_error_ssl"/>
     <string src="Wystąpił błąd połączenia." id="msg_error_net"/>
-    <string src="iTLS-Enso nie jest uruchomiony.&#xA;Przed uruchomieniem tej aplikacji upewnij się, że iTLS-Enso jest poprawnie zainstalowany." id="msg_no_itls"/>
+    <string src="tls_fixer nie jest uruchomiony.&#xA;Zainstaluj tls_fixer z opcją Full i uruchom Vitę ponownie." id="msg_no_itls"/>
     <string src="Wystąpił błąd sieci. Upewnij się, że Twoje urządzenie jest połączone z internetem i spróbuj ponownie." id="msg_net_fix" />
     
     <string src="Błąd ładowania wpisu." id="msg_entry_error" />

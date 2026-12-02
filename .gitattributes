@@ -1,0 +1,2 @@
+# Upstream mixes CRLF and LF. Preserve existing file endings while checking diffs.
+* whitespace=cr-at-eol

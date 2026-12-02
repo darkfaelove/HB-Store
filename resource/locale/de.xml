@@ -16,9 +16,9 @@
     <string src="App" id="db_category_single_app" />
     <string src="Unbekannt" id="db_category_unk" />
     
-    <string src="SSL Fehler ist aufgetreten&#xA;&#xA;Bitte stelle sicher, dass du iTLS-Enso installiert hast" id="msg_error_ssl"/>
+    <string src="TLS-Fehler.&#xA;Installiere tls_fixer mit Full (System HTTP und Zertifikate) und starte die Vita neu." id="msg_error_ssl"/>
     <string src="Verbindungsfehler" id="msg_error_net"/>
-    <string src="iTLS-Enso läuft nicht&#xA;Bitte stelle sicher, dass du iTLS-Enso installiert hast" id="msg_no_itls"/>
+    <string src="tls_fixer läuft nicht.&#xA;Installiere tls_fixer mit Full und starte die Vita neu." id="msg_no_itls"/>
     <string src="Verbindungsfehler&#xA;Bitte stelle sicher, dass dein Gerät mit dem Internet verbunden ist und versuche es erneut" id="msg_net_fix" />
     
     <string src="Eintrag laden fehlgeschlagen" id="msg_entry_error" />

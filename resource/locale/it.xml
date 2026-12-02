@@ -16,9 +16,9 @@
     <string src="Applicazione" id="db_category_single_app" />
     <string src="Sconosciuto" id="db_category_unk" />
     
-    <string src="Errore SSL &#xA;&#xA;Per favore assicurati che iTLS-Enso sia installato." id="msg_error_ssl"/>
+    <string src="Errore TLS.&#xA;Installa tls_fixer con Full (System HTTP e certificati), poi riavvia la Vita." id="msg_error_ssl"/>
     <string src="Errore di connessione." id="msg_error_net"/>
-    <string src="iTLS-Enso non è in esecuzione.&#xA;Assicurati che iTLS-Enso sia installato correttamente prima di avviare l'applicazione." id="msg_no_itls"/>
+    <string src="tls_fixer non è in esecuzione.&#xA;Installa tls_fixer con Full, poi riavvia la Vita." id="msg_no_itls"/>
     <string src="Errore di connessione.&#xA;Assicurati che il tuo dispositivo sia connesso a internet e riprova." id="msg_net_fix" />
     
     <string src="Si è verificato un errore durante il caricamento della voce." id="msg_entry_error" />

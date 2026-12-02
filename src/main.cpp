@@ -66,23 +66,16 @@ SceVoid PluginStart(Plugin *plugin)
     g_appPlugin = plugin;
     print("[bhbb_plugin] Create success! %p\n", plugin);
 
-    SceKernelFwInfo fw;
-    fw.size = sizeof(fw);
-    _vshSblGetSystemSwVersion(&fw);
-    
-    int subVersion = sce_paf_atoi(&fw.versionString[2]); // Too lazy to figure out how fw.version works (lol)
-
-    if(subVersion < 68) // Version 3.68 introduced TLS 1.2 and doesn't need iTLS-Enso
+    // HB Store uses tls_fixer on every firmware version. A loaded coordinator
+    // is a prerequisite, not proof that its System HTTP component is active.
+    // Keep the resource ID stable so generated locale hashes remain valid.
+    SceUInt64 buff = 0;
+    SceUID tlsFixerID = _vshKernelSearchModuleByName("tls_fixer_kernel", &buff);
+    print("tls_fixer: 0x%X\n", tlsFixerID);
+    if(tlsFixerID < 0)
     {
-        SceUInt64 buff = 0;
-        SceUID itlsID = _vshKernelSearchModuleByName("itlsKernel", &buff);
-        
-        print("iTLS-Enso: 0x%X\n", itlsID);
-        if(itlsID < 0)
-        {
-            new page::TextPage(msg_no_itls);
-            return;
-        }
+        new page::TextPage(msg_no_itls);
+        return;
     }
     
     sceShellUtilInitEvents(0);
@@ -104,8 +97,22 @@ SceVoid PluginStart(Plugin *plugin)
     /* HTTPS */
 	sceSysmoduleLoadModule(SCE_SYSMODULE_SSL);
 	sceSysmoduleLoadModule(SCE_SYSMODULE_HTTPS);
-	sceHttpInit(HTTP_HEAP_SIZE);
-	sceSslInit(SSL_HEAP_SIZE);
+    // The replacement HTTP provider uses the pool owned by sceSslInit.
+    SceInt32 sslResult = sceSslInit(SSL_HEAP_SIZE);
+    if(sslResult < 0)
+    {
+        print("sceSslInit failed: 0x%X\n", sslResult);
+        new page::TextPage(msg_error_ssl);
+        return;
+    }
+    SceInt32 httpResult = sceHttpInit(HTTP_HEAP_SIZE);
+    if(httpResult < 0)
+    {
+        print("sceHttpInit failed: 0x%X\n", httpResult);
+        sceSslTerm();
+        new page::TextPage(msg_error_ssl);
+        return;
+    }
     
     new Downloader();
     new Settings();

@@ -1,6 +1,20 @@
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.20)
+# The open-source build is the default. The original Sony build is retained
+# only for reference and can be selected explicitly with HBSTORE_LEGACY.
+option(HBSTORE_LEGACY "Build the original Sony SDK implementation" OFF)
+if(NOT HBSTORE_LEGACY)
+    if(NOT DEFINED ENV{VITASDK})
+        message(FATAL_ERROR "Set VITASDK to the open-source VitaSDK installation")
+    endif()
+    set(CMAKE_TOOLCHAIN_FILE "$ENV{VITASDK}/share/vita.toolchain.cmake"
+        CACHE PATH "VitaSDK toolchain")
+    project(HBStore LANGUAGES C CXX)
+    include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
+    add_subdirectory(native)
+    return()
+endif()
 set(CMAKE_TOOLCHAIN_FILE "$ENV{SCE_PSP2_SDK_DIR}/host_tools/build/cmake/psp2-snc-toolchain.cmake")
-project(BetterHomebrewBrowser)
+project(HBStore)
 
 include(VitaDevelopmentSuite)
 

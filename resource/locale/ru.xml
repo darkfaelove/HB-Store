@@ -16,9 +16,9 @@
     <string src="Приложение" id="db_category_single_app" />
     <string src="Неизвестно" id="db_category_unk" />
     
-    <string src="Ошибка SSL-соединения&#xA;&#xA;Убедитесь, что у вас установлен iTLS-Enso" id="msg_error_ssl"/>
+    <string src="Ошибка TLS-соединения.&#xA;Установите tls_fixer в режиме Full и перезагрузите Vita." id="msg_error_ssl"/>
     <string src="Ошибка сетевого соединения" id="msg_error_net"/>
-    <string src="iTLS-Enso не запущен&#xA;Убедитесь, что iTLS-Enso правильно установлен" id="msg_no_itls"/>
+    <string src="tls_fixer не запущен.&#xA;Установите tls_fixer в режиме Full и перезагрузите Vita." id="msg_no_itls"/>
     <string src="Ошибка сетевого соединения&#xA;Убедитесь, что устройство подключено к интернету" id="msg_net_fix" />
     
     <string src="Ошибка при загрузке элемента" id="msg_entry_error" />
